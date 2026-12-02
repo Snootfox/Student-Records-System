@@ -1,4 +1,4 @@
-import main.View.view;
+import View.view;
 import javax.swing.*;
 public class main {
 	

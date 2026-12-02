@@ -1,13 +1,13 @@
-package main.Controller;
+package Controller;
 
-import main.Model.Student;
-
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import Model.Student;
+import View.view;
 
 public class EditFile {
 
@@ -39,7 +39,8 @@ public class EditFile {
 
         JDialog dialog = new JDialog((Frame) null, "Edit Student Record", true);
         dialog.setLayout(new GridBagLayout());
-        dialog.setSize(380, 340);
+        dialog.setSize(400, 360);
+        dialog.getContentPane().setBackground(Color.WHITE);
         dialog.setLocationRelativeTo(null);
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -57,6 +58,13 @@ public class EditFile {
         });
         programBox.setSelectedItem(target.getProgram());
         JTextField gwaField = new JTextField(String.valueOf(target.getGrade()), 15);
+
+        // Sync input styles with main UI
+        view.styleTextField(idField);
+        view.styleTextField(nameField);
+        view.styleComboBox(yearBox);
+        view.styleComboBox(programBox);
+        view.styleTextField(gwaField);
 
         int y = 0;
         gbc.gridx = 0; 
@@ -94,9 +102,10 @@ public class EditFile {
         gbc.gridx = 1; 
         dialog.add(gwaField, gbc);
 
-        JButton saveBtn = new JButton("Save");
-        JButton cancelBtn = new JButton("Cancel");
+        JButton saveBtn = view.createStyledButton("Save", view.ACCENT_BLUE, Color.WHITE);
+        JButton cancelBtn = view.createStyledButton("Cancel", new Color(226, 232, 240), view.TEXT_PRIMARY);
         JPanel btnPanel = new JPanel();
+        btnPanel.setBackground(Color.WHITE);
         btnPanel.add(saveBtn);
         btnPanel.add(cancelBtn);
         gbc.gridx = 0; gbc.gridy = ++y; gbc.gridwidth = 2;

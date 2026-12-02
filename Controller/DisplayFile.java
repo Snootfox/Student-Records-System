@@ -1,5 +1,5 @@
-package main.Controller;
-import main.Model.Student;
+package Controller;
+import Model.Student;
 import javax.swing.table.DefaultTableModel;
 import java.io.*;
 import java.util.ArrayList;

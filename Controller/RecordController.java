@@ -1,6 +1,6 @@
-package main.Controller;
+package Controller;
 
-import main.Model.Student;
+import Model.Student;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
