@@ -26,7 +26,5 @@ Schools often struggle to rank students and find who qualifies for scholarships 
 | _Erl Sarim_ | _UML Diagram_ |
 
 ## Under Construction
-- Scholarship Eligibility table display
-- Scholarship Type filter
-- Scholarship Tab Program
-- Export List
+- Export List to Readable File
+- User Interface Enchancements
