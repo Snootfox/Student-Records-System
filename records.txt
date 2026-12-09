@@ -1,2 +1,16 @@
-1,Matthew Isiderio,1st Year,BSIT,1.5
-2,Erl Justine Sarim,2nd Year,BSCS,2.01
+548201,Anya Butler,2nd Year,BSIT,1.15
+548202,Elise Zakaria,2nd Year,BSCS,1.12
+548203,Grace Franklin,3rd Year,BSIS,1.45
+548204,Lisbeth Anderson,1st Year,BSECE,1.62
+548205,Katniss Everdeen,3rd Year,BSIT,1.28
+548206,Peeta Mellark,3rd Year,BSCS,1.38
+548207,Gale Hawthorne,4th Year,BSCE,1.85
+548208,Haymitch Abernathy,4th Year,BSIS,2.45
+548209,Effie Trinket,2nd Year,BSIT,1.5
+548210,Finnick Odair,3rd Year,BSECE,1.22
+548211,Johanna Mason,4th Year,BSCS,1.95
+548212,Primrose Everdeen,1st Year,BSIT,1.3
+548213,Cinna,3rd Year,BSIS,1.48
+548214,Lucy Gray Baird,2nd Year,BSCS,1.68
+548215,Coriolanus Snow,4th Year,BSCE,1.75
+548216,Beetee Latier,4th Year,BSECE,1.18
