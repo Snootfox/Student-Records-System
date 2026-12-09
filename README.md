@@ -21,8 +21,8 @@ Schools often struggle to rank students and find who qualifies for scholarships 
  
 | Name | Role |
 |---|---|
-| _Matthew Isiderio_ | _Frontend & Backend Developer_ |
-| _Sam Cortiza_ | _Github Repository_ |
+| _Matthew Isiderio_ | _Backend Developer_ |
+| _Sam Cortiza_ | _Frontend_ |
 | _Erl Sarim_ | _UML Diagram_ |
 
 ## Under Construction
