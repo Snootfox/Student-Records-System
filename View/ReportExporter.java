@@ -1,7 +1,6 @@
 // .txt and .csv export
 
 package View;
-
 import java.awt.Component;
 import java.io.File;
 import java.io.FileWriter;
@@ -15,6 +14,7 @@ import javax.swing.JTable;
 
 public class ReportExporter {
 
+    // REPORT EXPORTING
     public static void exportTableToFile(Component parent, JTable table, String defaultBaseName,
                                          String reportHeader, Consumer<String> onStatusUpdate) {
         if (table.getRowCount() == 0) {

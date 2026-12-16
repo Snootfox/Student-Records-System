@@ -1,15 +1,17 @@
 package Controller;
 import Model.Student;
-import javax.swing.table.DefaultTableModel;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.table.DefaultTableModel;
 
 public class DisplayFile {
 
     public static final String FILE_NAME = "records.txt";
     
     // Returns a list after reading through the file
+    
+    // [data loading and table display]
     public static List<Student> loadStudents() {
         List<Student> students = new ArrayList<>();
         File f = new File(FILE_NAME);

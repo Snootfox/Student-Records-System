@@ -180,7 +180,10 @@ public class view {
             perfTracker.setNextRecordsOperation("Tab loaded & data showed", "O(n log n)");
             switchTab("Records");
         });
-        btnRankings.addActionListener(e -> switchTab("Rankings"));
+        btnRankings.addActionListener(e -> {
+            perfTracker.setNextRankingsOperation("Tab loaded & rankings showed");
+            switchTab("Rankings");
+        });
         btnEligibility.addActionListener(e -> {
             perfTracker.setNextEligibilityOperation("Tab loaded & eligibility data showed");
             switchTab("Eligibility");
@@ -261,6 +264,7 @@ public class view {
         return card;
     }
 
+    // TOP KPI SUMMARY CARDS
     private void updateKpiMetrics(int displayedRows) {
         List<Student> allStudents = DisplayFile.loadStudents();
         int total = allStudents.size();
@@ -400,6 +404,7 @@ public class view {
         JTable table = UITheme.createStyledTable(model);
         UITheme.configureStandardColumnAlignment(table, new int[]{0, 2, 3, 4, 5});
 
+        // [live GUI search by ID or Name]
         JTextField emptySearchProxy = new JTextField("");
 
         refreshRecordsAction = () -> {
@@ -612,18 +617,38 @@ public class view {
         UITheme.applyRankBadgeRenderer(table, 0);
 
         refreshRankingsAction = () -> {
+            long startNano = PerformanceTracker.now();
             RankingController.refreshAndDisplay(model, programBox, yearBox, minimum, maximum, gwaHigh, gwaLow);
             if ("Rankings".equals(activeTab)) {
                 updateKpiMetrics(model.getRowCount());
             }
+            perfTracker.updateRankingsMetric(activeTab, startNano);
         };
 
-        programBox.addActionListener(e -> refreshRankingsAction.run());
-        yearBox.addActionListener(e -> refreshRankingsAction.run());
-        gwaHigh.addActionListener(e -> refreshRankingsAction.run());
-        gwaLow.addActionListener(e -> refreshRankingsAction.run());
-        minimum.addActionListener(e -> refreshRankingsAction.run());
-        maximum.addActionListener(e -> refreshRankingsAction.run());
+        programBox.addActionListener(e -> {
+            perfTracker.setNextRankingsOperation("Rankings filtered & showed");
+            refreshRankingsAction.run();
+        });
+        yearBox.addActionListener(e -> {
+            perfTracker.setNextRankingsOperation("Rankings filtered & showed");
+            refreshRankingsAction.run();
+        });
+        gwaHigh.addActionListener(e -> {
+            perfTracker.setNextRankingsOperation("Ranked highest GWA first");
+            refreshRankingsAction.run();
+        });
+        gwaLow.addActionListener(e -> {
+            perfTracker.setNextRankingsOperation("Ranked lowest GWA first");
+            refreshRankingsAction.run();
+        });
+        minimum.addActionListener(e -> {
+            perfTracker.setNextRankingsOperation("Rankings filtered & showed");
+            refreshRankingsAction.run();
+        });
+        maximum.addActionListener(e -> {
+            perfTracker.setNextRankingsOperation("Rankings filtered & showed");
+            refreshRankingsAction.run();
+        });
 
         resetBtn.addActionListener(e -> {
             programBox.setSelectedIndex(0);
@@ -631,6 +656,7 @@ public class view {
             minimum.setText("");
             maximum.setText("");
             gwaHigh.setSelected(true);
+            perfTracker.setNextRankingsOperation("Criteria reset & rankings showed");
             refreshRankingsAction.run();
         });
 
@@ -639,6 +665,7 @@ public class view {
                         "STUDENT ACADEMIC RANKING REPORT", this::setStatus)
         );
 
+        perfTracker.setNextRankingsOperation("Initial rankings showed");
         refreshRankingsAction.run();
 
         JScrollPane scrollPane = UITheme.wrapTableInCard(table, "Academic Standing Leaderboard (Priority Queue Ranked)");

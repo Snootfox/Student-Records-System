@@ -1,11 +1,11 @@
 package Controller;
 
 import Model.Student;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 public class RecordController {
 
@@ -41,7 +41,7 @@ public class RecordController {
         try { if (!minGwaStr.isBlank()) minGwa = Double.parseDouble(minGwaStr.trim()); } catch (Exception ignored) {}
         try { if (!maxGwaStr.isBlank()) maxGwa = Double.parseDouble(maxGwaStr.trim()); } catch (Exception ignored) {}
 
-        // Apply Filters
+        // filtering records (program, year, GWA, range)
         List<Student> filteredList = new ArrayList<>();
         for (Student s : students) {
             // Program Filter
@@ -71,6 +71,7 @@ public class RecordController {
         }
 
         // Apply Binary Search (by ID)
+        // exact ID search
         if (searchIdStr != null && !searchIdStr.isEmpty()) {
             try {
                 int targetId = Integer.parseInt(searchIdStr);
@@ -86,6 +87,7 @@ public class RecordController {
         }
 
         // Apply Sorting
+        // sorting records by GWA or Name
         if (sortBy != null) {
             switch (sortBy) {
                 case "GWA": 

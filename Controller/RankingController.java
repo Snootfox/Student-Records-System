@@ -1,11 +1,11 @@
 package Controller;
 
 import Model.Student;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.util.Comparator;
 import java.util.List;
 import java.util.PriorityQueue;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 public class RankingController {
 
@@ -33,7 +33,7 @@ public class RankingController {
         // Load info from text file to a List
         List<Student> students = DisplayFile.loadStudents();
         
-
+        // Overall Academic Rankings                                    
         Comparator<Student> comparator;
         if (highestFirst) {
             comparator = Comparator.comparingDouble(Student::getGrade); // 1.00 - 4.00

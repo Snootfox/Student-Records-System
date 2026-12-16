@@ -1,10 +1,9 @@
 package Controller;
 
 import Model.Student;
-
+import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.util.List;
 
 public class DeleteFile {
 
@@ -25,6 +24,7 @@ public class DeleteFile {
                 "Confirm Delete", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) return;
         
+        // deleting a student
         // Loads information from text file to the List
         List<Student> students = DisplayFile.loadStudents();
         boolean removed = students.removeIf(s -> s.getID() == id);

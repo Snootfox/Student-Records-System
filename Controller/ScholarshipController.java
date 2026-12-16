@@ -1,9 +1,9 @@
 package Controller;
 
 import Model.Student;
+import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.util.List;
 
 public class ScholarshipController {
 
@@ -21,6 +21,7 @@ public class ScholarshipController {
         checkEligibility(model, scholarshipType, maxGwaLimit, targetProgram);
     }
 
+    // Scholarship Eligibility Screening
     public static void checkEligibility(DefaultTableModel model, String scholarshipType, 
                                         double maxGwaLimit, String targetProgram) {
         

@@ -15,6 +15,7 @@ public class PerformanceTracker {
 
     private String nextRecordsAction = "Data showed";
     private String nextRecordsComplexity = "O(n log n)";
+    private String nextRankingsAction = "Rankings data showed";
     private String nextEligibilityAction = "Eligibility data showed";
 
     public PerformanceTracker() {
@@ -47,7 +48,9 @@ public class PerformanceTracker {
     }
 
     public void setVisibleForTab(String activeTab) {
-        badgePanel.setVisible("Records".equals(activeTab) || "Eligibility".equals(activeTab));
+        badgePanel.setVisible("Records".equals(activeTab)
+                || "Rankings".equals(activeTab)
+                || "Eligibility".equals(activeTab));
     }
 
     public void recordProgramOpen(long programOpenStart) {
@@ -68,6 +71,18 @@ public class PerformanceTracker {
         }
         nextRecordsAction = "Data showed";
         nextRecordsComplexity = "O(n log n)";
+    }
+
+    public void setNextRankingsOperation(String actionLabel) {
+        this.nextRankingsAction = actionLabel;
+    }
+
+    public void updateRankingsMetric(String activeTab, long startNano) {
+        if ("Rankings".equals(activeTab)) {
+            perfLabel.setText(nextRankingsAction + " in " + formatElapsed(startNano)
+                    + "  |  Complexity: O(n log n)");
+        }
+        nextRankingsAction = "Rankings data showed";
     }
 
     public void setNextEligibilityOperation(String actionLabel) {

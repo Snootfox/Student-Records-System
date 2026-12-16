@@ -1,16 +1,17 @@
 package Controller;
 
+import Model.Student;
+import View.view;
 import java.awt.*;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import Model.Student;
-import View.view;
 
 public class EditFile {
 
+    // editing a student [update]
     static void rewrite(List<Student> students) {
         try (FileWriter writer = new FileWriter(DisplayFile.FILE_NAME, false)) {
             for (Student s : students) writer.write(s.toFile());
